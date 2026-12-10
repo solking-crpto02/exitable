@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exitable — What your Solana portfolio is worth at the exit</title>
+  <meta name="description" content="Exitable prices every token in a Solana wallet against the real DEX liquidity behind it, flags issuer risk, and reclaims the SOL locked in dead token accounts.">
+  <meta name="theme-color" content="#07090F">
+  <meta property="og:title" content="Exitable — Your Solana portfolio, priced at the exit">
+  <meta property="og:description" content="Paper value vs. what you'd actually walk away with. Liquidity-adjusted portfolio analysis for Solana, powered by Coingecko API.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="/" aria-label="Exitable home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span class="wordmark">Exitable</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#how">How it works</a>
+        <a href="/#method">Methodology</a>
+      </nav>
+      <div class="nav-right">
+        <span class="src-badge" id="srcBadge" title="Market data source">
+          <i class="dot"></i><span>Coingecko API</span>
+        </span>
+        <button class="btn btn-primary" id="connectBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7a3 3 0 0 1 3-3h11a1 1 0 1 1 0 2H6a1 1 0 0 0 0 2h13a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7Zm14 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+          <span id="connectLabel">Connect wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Landing -->
+    <section id="landing">
+      <div class="hero">
+        <div class="wrap hero-in">
+          <p class="eyebrow"><span class="pill">For Solana holders, traders &amp; treasuries</span></p>
+          <h1>Your portfolio,<br> priced <em>at the exit.</em></h1>
+          <p class="lede">Wallets and trackers show you <strong>paper value</strong>: balance × last price. Exitable prices every token you hold against the real on-chain liquidity behind it, so you see what you'd actually walk away with, which positions are trapped, and which issuers can still mint or freeze your tokens.</p>
+
+          <form class="search" id="searchForm" autocomplete="off">
+            <label class="sr-only" for="addrInput">Solana wallet address</label>
+            <svg class="search-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.23a1 1 0 0 1-1.42 1.42l-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+            <input id="addrInput" name="address" placeholder="Paste any Solana wallet address" spellcheck="false" inputmode="text">
+            <button class="btn btn-primary btn-lg" type="submit">Analyze wallet</button>
+          </form>
+          <p class="hint">Read-only. No sign-in. Or <button class="link" type="button" id="connectInline">connect your wallet</button> to unlock one-click SOL rent recovery. <span id="sampleWrap"></span></p>
+
+          <div class="hero-stats">
+            <div><b>51M+</b><span>on-chain tokens priced by Coingecko</span></div>
+            <div><b>~0.002 SOL</b><span>locked in every token account you hold</span></div>
+            <div><b>0</b><span>keys, logins or custody, ever</span></div>
+          </div>
+        </div>
+        <div class="hero-glow" aria-hidden="true"></div>
+      </div>
+
+      <section class="wrap section" id="how">
+        <h2 class="h2">The number your wallet doesn't show you</h2>
+        <p class="sub">A $40,000 memecoin bag sitting on a $9,000 pool is not worth $40,000. Exitable measures the gap and tells you what to do about it.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-ic">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 19h16v2H4zM6 10h3v7H6zm5-4h3v11h-3zm5 7h3v4h-3z"/></svg>
+            </div>
+            <h3>Exit value, token by token</h3>
+            <p>Every holding is run through the token's aggregated DEX liquidity from Coingecko's on-chain data to estimate price impact, realised proceeds, and the largest sale that stays under 1%.</p>
+          </article>
+          <article class="card">
+            <div class="card-ic">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg>
+            </div>
+            <h3>Issuer &amp; holder risk</h3>
+            <p>Mint and freeze authority are read straight from the Solana mint account. Honeypot status, holder concentration and trust scores come from Coingecko. Risks show as plain-language flags.</p>
+          </article>
+          <article class="card">
+            <div class="card-ic">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3Z"/></svg>
+            </div>
+            <h3>Reclaim trapped SOL</h3>
+            <p>Every empty or dead token account holds ~0.002 SOL of rent. Connect a wallet and close them in batched transactions you sign yourself. Exitable never holds funds or keys.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="method">
+        <h2 class="h2">Methodology</h2>
+        <div class="method">
+          <div>
+            <h4>Liquidity model</h4>
+            <p>For each token, Exitable takes Coingecko's <code>total_reserve_in_usd</code> across all of its Solana pools. Half of that reserve is treated as the depth on the side you sell into, modelled as one constant-product pool (<code>x·y=k</code>). Selling a position worth <i>V</i> at mid price into depth <i>L</i> returns about <code>V·L/(L+V)</code>, less a 0.25% swap fee.</p>
+          </div>
+          <div>
+            <h4>Why it's conservative</h4>
+            <p>Concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) can be deeper near the current price than a constant-product pool. Exitable's figure is therefore a floor for a single market sell. Tokens also listed on centralised exchanges are labelled, since that venue liquidity isn't counted.</p>
+          </div>
+          <div>
+            <h4>Patient exit</h4>
+            <p>The tranche plan keeps each sale under 1% impact and under 10% of the token's 24h DEX volume, and shows how many days that would take. It assumes organic buy flow keeps arriving and that the price holds, so treat it as a scenario, not a promise.</p>
+          </div>
+          <div>
+            <h4>Data &amp; freshness</h4>
+            <p>Balances and mint authorities come live from Solana RPC. Prices, liquidity, volume, pools, OHLCV and security data come from the Coingecko API, cached at the edge for 60 seconds to 15 minutes. Nothing about your wallet is stored.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Report -->
+    <section id="report" hidden>
+      <div class="wrap">
+        <div class="rep-head">
+          <div class="rep-id">
+            <div class="avatar" id="repAvatar"></div>
+            <div>
+              <div class="rep-label">Exit report <span class="tag" id="repOwnerTag" hidden>Your wallet</span></div>
+              <div class="rep-addr"><span id="repAddr" class="mono"></span>
+                <button class="icon-btn" id="copyAddr" type="button" title="Copy address" aria-label="Copy address"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 7V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3Zm2 0h4a2 2 0 0 1 2 2v6h3V4h-9v3ZM5 9v11h9V9H5Z"/></svg></button>
+                <a class="icon-btn" id="solscanLink" target="_blank" rel="noopener" title="View on Solscan" aria-label="View on Solscan"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="rep-actions">
+            <span class="updated" id="repUpdated"></span>
+            <button class="btn btn-ghost" id="refreshBtn" type="button">Refresh</button>
+            <button class="btn btn-ghost" id="shareBtn" type="button">Share card</button>
+            <button class="btn btn-ghost" id="csvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="progress" id="progress" hidden>
+          <div class="progress-bar"><i id="progressFill"></i></div>
+          <span id="progressText">Reading wallet…</span>
+        </div>
+
+        <div id="repBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="/assets/logo.svg" alt="" width="26" height="26">
+        <span>Exitable</span>
+        <span class="muted">Not financial advice. Estimates only: always check a quote before you trade.</span>
+      </div>
+      <p class="cg-attr">Powered by <a href="https://www.coingecko.com/en/api/?utm_source=exitable&amp;utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a></p>
+    </div>
+  </footer>
+
+  <!-- Token drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Token details">
+    <div class="drawer-in" id="drawerBody"></div>
+  </aside>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Public sample: the developer address Coingecko lists for BONK.
+    window.EXITABLE_SAMPLES = [{ label: "BONK dev wallet", address: "ERo5RiMfU5GcuWwmikUr6ZpcCGy79nmMrpmTak6DmDQG" }];
+  </script>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
