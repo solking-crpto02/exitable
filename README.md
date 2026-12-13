@@ -5,7 +5,7 @@
 Liquidity-adjusted portfolio analysis, issuer-risk flags and one-click SOL rent recovery for any Solana wallet.</p>
 
 <p align="center">
-<b>Live app:</b> https://exitable.pages.dev &nbsp;·&nbsp; <b>Track:</b> Long Tail · Trading &amp; Financial Markets &nbsp;·&nbsp; <b>Demo video:</b> <i>(link)</i>
+<b>Live app:</b> https://exitable.pages.dev &nbsp;·&nbsp; <b>Track:</b> Long Tail · Trading &amp; Financial Markets &nbsp;·&nbsp; <b>Demo video:</b> https://youtu.be/dsnD6oSKnsU
 </p>
 
 ---

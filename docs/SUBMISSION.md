@@ -8,7 +8,7 @@ Submit at https://superteam.fun/earn/listing/long-tail-trading-and-financial-mar
 - **Project name:** Exitable
 - **Live app:** https://exitable.pages.dev
 - **Repo:** https://codeberg.org/nwabu001/exitable (public. The GitHub account is suspended, so the code is hosted on Codeberg.)
-- **Demo video:** _(YouTube / Loom link, ≤ 3 min, public)_
+- **Demo video:** https://youtu.be/dsnD6oSKnsU (2:09, unlisted)
 - **Superteam Earn profile:** _(user supplies: https://superteam.fun/earn/t/<username>)_
 
 **One-liner:** Your Solana portfolio, priced at the exit. Exitable shows what a wallet would actually walk away with after selling every token into real on-chain liquidity, not balance × last price.
