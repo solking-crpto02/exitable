@@ -755,8 +755,8 @@ function drawDrawer(t) {
         <dt>Sell-side depth (modelled)</dt><dd>${usd(t.depth)}</dd>
         <dt>24h DEX volume</dt><dd>${usd(t.market?.vol24)}</dd>
         <dt>Largest sale under 1% impact</dt><dd>${t.isSol ? "Very large" : usd(t.max1)}</dd>
-        <dt>Patient exit plan</dt><dd>${t.isSol || t.isStable ? "Instant" : isFinite(t.tranches) && t.paper > 0 ? `${t.tranches} sale${t.tranches === 1 ? "" : "s"} of ≤ ${usd(t.tranche, { compact: true })} over ~${days(t.daysOut)}` : "No buyers"}</dd>
-        <dt>Market cap / FDV</dt><dd>${usd(t.market?.mcap, { compact: true })} / ${usd(t.market?.fdv, { compact: true })}</dd>
+        <dt>Patient exit plan</dt><dd>${t.isSol || t.isStable ? "Instant" : isFinite(t.tranches) && t.paper > 0 ? `${t.tranches} sale${t.tranches === 1 ? "" : "s"} of ≤ ${usd(t.tranche, { compact: true })} over ${t.daysOut >= 365 ? "" : "~"}${days(t.daysOut)}` : "No buyers"}</dd>
+        <dt>Market cap / FDV</dt><dd>${t.market?.mcap ? usd(t.market.mcap, { compact: true }) : "—"} / ${t.market?.fdv ? usd(t.market.fdv, { compact: true }) : "—"}</dd>
       </dl>
     </div>
 

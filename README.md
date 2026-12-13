@@ -108,6 +108,20 @@ wrangler pages deploy public --project-name exitable --branch main
 
 ## Screenshots
 
+Exit report for a real public wallet (389 tokens): paper value vs. exit value, haircut, grade and reclaimable rent.
+
+![Exit report](docs/report.png)
+
+Token drawer: exit simulator, liquidity, patient-exit plan and issuer risk.
+
+![Token drawer](docs/token-drawer.png)
+
+Rent recovery: empty accounts and dead dust, closed in batches the user signs.
+
+![Reclaim SOL](docs/reclaim.png)
+
+Landing page.
+
 ![Landing](docs/landing.png)
 
 ## Built during the hackathon
