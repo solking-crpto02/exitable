@@ -7,7 +7,7 @@ Submit at https://superteam.fun/earn/listing/long-tail-trading-and-financial-mar
 
 - **Project name:** Exitable
 - **Live app:** https://exitable.pages.dev
-- **Repo:** https://codeberg.org/nwabu001/exitable (public. The GitHub account is suspended, so the code is hosted on Codeberg.)
+- **Repo:** https://github.com/solking-crpto02/exitable (public; mirror at https://codeberg.org/nwabu001/exitable)
 - **Demo video:** https://youtu.be/dsnD6oSKnsU (2:09, unlisted)
 - **Superteam Earn profile:** _(user supplies: https://superteam.fun/earn/t/<username>)_
 
